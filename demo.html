@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Bootstrap Layout Patterns</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    h2 {
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    /* Pastel Colors */
+    #center-stage { background-color: #A8DADC; color: #1D3557; }
+    #grid-equals { background-color: #FFE5EC; }
+    #tabs { background-color: #FFF1E6; }
+    #accordion { background-color: #E3F2FD; }
+    #sidebar { background-color: #F0E5FF; }
+    #diagonal { background-color: #FDF6EC; }
+    #footer { background-color: #DDEFEF; color: #333; }
+
+    .card-custom {
+      border: none;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .card-custom:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .btn-soft {
+      border-radius: 50px;
+      padding: 0.6rem 2rem;
+      background-color: #ec9bad;
+      color: #fffdfd;
+      border: none;
+    }
+
+    .btn-soft:hover {
+      background-color: #ffa3b3;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: #BBDEFB;
+      color: #000;
+    }
+
+    .footer a {
+      color: #000;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    .navbar-brand-custom {
+  font-weight: 600;
+  font-style: bold;           /* Italic style */
+  font-size: 1.8rem;
+  color: #f7f4f5;               /* pastel pink */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: none;         /* Keep normal case */
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="70">
+
+<!-- Navbar -->
+<nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand navbar-brand-custom" href="#">pastelayout</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#center-stage">Hero</a></li>
+        <li class="nav-item"><a class="nav-link" href="#grid-equals">Cards</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tabs">Tabs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#accordion">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sidebar">Sidebar</a></li>
+        <li class="nav-item"><a class="nav-link" href="#diagonal">Diagonal</a></li>
+        <li class="nav-item"><a class="nav-link" href="#footer">Footer</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- 1. Center Stage Layout -->
+<section id="center-stage" class="d-flex align-items-center justify-content-center text-center">
+  <div>
+    <h1 class="display-4 fw-bold">Bootstrap Layout Patterns</h1>
+    <p class="lead">Beautiful layouts with soft color vibes</p>
+    <a href="#grid-equals" class="btn btn-soft mt-3">Explore More</a>
+  </div>
+</section>
+
+<!-- 2. Grid of Equals -->
+<section id="grid-equals">
+  <div class="container">
+    <h2>Our Services</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-custom h-100 text-center p-3">
+          <i class="fas fa-code fa-2x mb-3"></i>
+          <h5>Development</h5>
+          <p>Clean, modern, and scalable codebases.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-custom h-100 text-center p-3">
+          <i class="fas fa-paint-brush fa-2x mb-3"></i>
+          <h5>Design</h5>
+          <p>Pixel-perfect pastel designs.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-custom h-100 text-center p-3">
+          <i class="fas fa-bolt fa-2x mb-3"></i>
+          <h5>Performance</h5>
+          <p>Lightning-fast loading times.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card card-custom h-100 text-center p-3">
+          <i class="fas fa-mobile-alt fa-2x mb-3"></i>
+          <h5>Mobile Ready</h5>
+          <p>Fully responsive layouts for all screens.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Module Tabs -->
+<section id="tabs">
+  <div class="container">
+    <h2>Learn More</h2>
+    <ul class="nav nav-tabs justify-content-center" id="myTab" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#about">About Us</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#services">Services</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#contact">Contact</button></li>
+    </ul>
+    <div class="tab-content p-4 bg-white rounded mt-3 shadow-sm">
+      <div class="tab-pane fade show active" id="about">
+        <p>We’re a team of creative thinkers crafting beautiful digital products with love for pastels.</p>
+      </div>
+      <div class="tab-pane fade" id="services">
+        <p>We offer web design, branding, full-stack development, and UX consulting.</p>
+      </div>
+      <div class="tab-pane fade" id="contact">
+        <p>Email us at <a href="mailto:contact@pastelayout.com">contact@pastelayout.com</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Accordion FAQ -->
+<section id="accordion">
+  <div class="container">
+    <h2>FAQ</h2>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">
+            What do you specialize in?
+          </button>
+        </h2>
+        <div id="faq1" class="accordion-collapse collapse show">
+          <div class="accordion-body">We specialize in modern UI/UX design and responsive frontend development.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">
+            Is your service mobile-friendly?
+          </button>
+        </h2>
+        <div id="faq2" class="accordion-collapse collapse">
+          <div class="accordion-body">Yes! All designs are fully responsive and optimized for mobile devices.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">
+            How do I get started?
+          </button>
+        </h2>
+        <div id="faq3" class="accordion-collapse collapse">
+          <div class="accordion-body">Just contact us through email or our form and we’ll guide you from there.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Collapsible Sidebar -->
+<section id="sidebar">
+  <div class="container">
+    <h2>Sidebar Menu</h2>
+    <button class="btn btn-primary mb-3" data-bs-toggle="collapse" data-bs-target="#menu">Toggle Menu</button>
+    <div class="collapse" id="menu">
+      <ul class="list-group">
+        <li class="list-group-item">Home</li>
+        <li class="list-group-item">Dashboard</li>
+        <li class="list-group-item">Settings</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Diagonal Balance -->
+<section id="diagonal">
+  <div class="container">
+    <h2>Diagonal Balance</h2>
+    <div class="row" style="height: 260px;">
+      <div class="col-md-6 d-flex align-items-start justify-content-start">
+        <img src="Lilies.jpeg" alt="Diagonal" class="rounded shadow" style="max-height: 250px; width: auto;">
+      </div>
+      <div class="col-md-6 d-flex align-items-end justify-content-end">
+        <div>
+          <h4>Creative Design</h4>
+          <p>Balancing image and content placement creatively.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Liquid Layout Footer -->
+<footer id="footer" class="footer py-4">
+  <div class="container-fluid text-center">
+    <p>&copy; 2025 Pastelayout. All rights reserved.</p>
+    <p><a href="#">Back to top</a></p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
